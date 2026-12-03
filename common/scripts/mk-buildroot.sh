@@ -7,6 +7,12 @@ BUILDROOT_BOARD=$1
 ROOTFS_OUTPUT_DIR="${2:-$RK_SDK_DIR/output/buildroot}"
 BUILDROOT_DIR="$RK_SDK_DIR/buildroot"
 
+# Moirai: company Buildroot layer (BR2_EXTERNAL); see moirai/buildroot-external
+MOIRAI_BR2_EXTERNAL="$(realpath "$RK_SDK_DIR")/moirai/buildroot-external"
+if [ -z "$BR2_EXTERNAL" ] && [ -d "$MOIRAI_BR2_EXTERNAL" ]; then
+	export BR2_EXTERNAL="$MOIRAI_BR2_EXTERNAL"
+fi
+
 "$RK_SCRIPTS_DIR/check-buildroot.sh"
 
 BUILDROOT_OUTPUT_DIR="$BUILDROOT_DIR/output/$BUILDROOT_BOARD"
