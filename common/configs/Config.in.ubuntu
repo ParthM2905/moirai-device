@@ -1,0 +1,73 @@
+#
+
+config RK_UBUNTU_SUPPORTS
+	bool
+	default y if RK_CHIP_FAMILY = "rk3288" || RK_CHIP_FAMILY = "px30" || \
+		RK_CHIP_FAMILY = "rk3326" || RK_CHIP_FAMILY = "rk3328" || \
+		RK_CHIP_FAMILY = "rk3399" || RK_CHIP_FAMILY = "rk3399pro" || \
+		RK_CHIP_FAMILY = "rk3566_rk3568" || RK_CHIP_FAMILY = "rk3588" || \
+		RK_CHIP_FAMILY = "rk3562" || RK_CHIP_FAMILY = "rk3528" || \
+		RK_CHIP_FAMILY = "rk3576" || RK_CHIP_FAMILY = "rk3506" || \
+		RK_CHIP_FAMILY = "myir_yr3506"
+
+comment "Ubuntu is not supported for this chip"
+	depends on !RK_UBUNTU_SUPPORTS
+
+menuconfig RK_UBUNTU
+	bool "Ubuntu"
+	depends on RK_UBUNTU_SUPPORTS
+	default y
+
+if RK_UBUNTU
+
+config RK_UBUNTU_VERSION
+	string
+	default "22.04.3" if RK_UBUNTU_22043
+
+choice
+	prompt "version"
+	default RK_UBUNTU_22043
+
+config RK_UBUNTU_22043
+	bool "ubuntu jammy(22.04)"
+
+endchoice # version
+
+config RK_UBUNTU_DEFAULT_PASSWD
+        string "set ubuntu root/users default passwd"
+        default "123456"
+
+config RK_UBUNTU_ARCH
+	string
+	default "armhf" if RK_UBUNTU_ARMHF
+	default "arm64" if RK_UBUNTU_ARM64
+
+choice
+	prompt "rootfs arch"
+
+config RK_UBUNTU_ARM64
+	bool "arm64"
+	depends on !RK_CHIP_ARM32
+
+config RK_UBUNTU_ARMHF
+	bool "armhf"
+
+endchoice # rootfs arch
+
+config RK_UBUNTU_MIRROR
+	string
+	default "rootfs/local" if RK_UBUNTU_BASE_ROOTFS_LOCAL
+	default "mirrors.ustc.edu.cn" if RK_UBUNTU_BASE_ROOTFS_REMOTE
+choice
+        prompt "ubuntu base rootfs get method"
+	default RK_UBUNTU_BASE_ROOTFS_REMOTE
+
+config RK_UBUNTU_BASE_ROOTFS_LOCAL
+        bool "local"
+
+config RK_UBUNTU_BASE_ROOTFS_REMOTE
+        bool "remote"
+endchoice # ubuntu base rootfs get method
+
+endif # ubuntu
+endmenuconfig # ubuntu

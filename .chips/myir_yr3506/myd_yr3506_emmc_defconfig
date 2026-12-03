@@ -1,0 +1,20 @@
+RK_BUILDROOT_BASE_CFG="myd_yr3506_emmc_br"
+RK_ROOTFS_HOSTNAME_CUSTOM=y
+RK_ROOTFS_HOSTNAME="myd-yr3506"
+RK_ROOTFS_INSTALL_MODULES=y
+# RK_WIFIBT is not set
+# RK_ROOTFS_LOG_GUARDIAN is not set
+RK_UBOOT_CFG="myd_yr3506_ub"
+RK_UBOOT_CFG_FRAGMENTS="myd_yr3506 myd-emmc"
+RK_UBOOT_SPL=y
+RK_KERNEL_CFG="myd_yr3506_emmc_bsp_defconfig"
+RK_KERNEL_CFG_FRAGMENTS="myd-yr3506-display.config"
+RK_KERNEL_DTS_NAME="myd-yr3506-emmc"
+RK_BOOT_COMPRESSED=y
+RK_RECOVERY_BASE_CFG="myd_yr3506"
+RK_RECOVERY_FIT_ITS_NAME="thunderboot4recovery.its"
+RK_EXTRA_PARTITION_NUM=0
+RK_PARAMETER="parameter-myir-emmc.txt"
+RK_USE_FIT_IMG=y
+RK_YOCTO_EXTRA_CFG="myd_yr3506_yocto_custom.conf"
+# RK_NETWORK_CHECK is not set

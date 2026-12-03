@@ -1,0 +1,22 @@
+RK_ROOTFS=y
+RK_BUILDROOT_BASE_CFG="myd_yr3506_emmc_br"
+RK_ROOTFS_HOSTNAME_CUSTOM=y
+RK_ROOTFS_HOSTNAME="myd-yr3506"
+RK_ROOTFS_INSTALL_MODULES=y
+# RK_WIFIBT is not set
+# RK_ROOTFS_LOG_GUARDIAN is not set
+RK_UBOOT_CFG="myd_yr3506_ub"
+RK_UBOOT_CFG_FRAGMENTS="myd_yr3506 myd-emmc rk-amp"
+RK_AMP=y
+RK_AMP_FIT_ITS="amp_mcu_hal.its"
+RK_KERNEL_CFG="myd_yr3506_emmc_bsp_defconfig"
+RK_KERNEL_CFG_FRAGMENTS="rockchip_amp.config myd-yr3506-display.config"
+RK_KERNEL_DTS_NAME="myd-yr3506-emmc-amp-mcu"
+RK_BOOT_COMPRESSED=y
+RK_RECOVERY=y
+RK_RECOVERY_BASE_CFG="myd_yr3506"
+RK_RECOVERY_FIT_ITS_NAME="thunderboot4recovery.its"
+RK_EXTRA_PARTITION_NUM=0
+RK_PARAMETER="parameter-myir-emmc-amp.txt"
+RK_USE_FIT_IMG=y
+# RK_NETWORK_CHECK is not set
