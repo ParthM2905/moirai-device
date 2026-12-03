@@ -1,0 +1,21 @@
+RK_BUILDROOT_BASE_CFG="moirai_arsm_nand_br"
+# RK_YOCTO is not set
+RK_ROOTFS_UBI=y
+RK_ROOTFS_HOSTNAME_CUSTOM=y
+RK_ROOTFS_HOSTNAME="moirai-arsm"
+RK_ROOTFS_INSTALL_MODULES=y
+# RK_WIFIBT is not set
+# RK_ROOTFS_LOG_GUARDIAN is not set
+RK_UBOOT_CFG="myd_yr3506_ub"
+RK_UBOOT_CFG_FRAGMENTS="myd_yr3506 myd-nand"
+RK_UBOOT_SPL=y
+RK_KERNEL_CFG="myd_yr3506_nand_bsp_defconfig"
+RK_KERNEL_CFG_FRAGMENTS="myd-yr3506-display.config"
+RK_KERNEL_DTS_NAME="moirai-arsm-nand"
+RK_BOOT_COMPRESSED=y
+RK_RECOVERY_BASE_CFG="myd_yr3506"
+RK_RECOVERY_FIT_ITS_NAME="thunderboot4recovery.its"
+RK_EXTRA_PARTITION_NUM=0
+RK_PARAMETER="parameter-moirai-nand.txt"
+RK_USE_FIT_IMG=y
+# RK_NETWORK_CHECK is not set
